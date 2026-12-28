@@ -1,0 +1,259 @@
+import 'package:material_ui/material_ui.dart';
+
+/// 一套完整配色。深色是默认风格，浅色用于「浅色模式」。
+@immutable
+class AppPalette {
+  const AppPalette({
+    required this.brightness,
+    required this.background,
+    required this.surface,
+    required this.surfaceHigh,
+    required this.surfaceHigher,
+    required this.outline,
+    required this.primary,
+    required this.onPrimary,
+    required this.primaryContainer,
+    required this.secondary,
+    required this.onSecondary,
+    required this.tertiary,
+    required this.onTertiary,
+    required this.warning,
+    required this.error,
+    required this.onError,
+    required this.violet,
+    required this.orange,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.curvePalette,
+  });
+
+  final Brightness brightness;
+  final Color background;
+  final Color surface;
+  final Color surfaceHigh;
+  final Color surfaceHigher;
+  final Color outline;
+  final Color primary;
+  final Color onPrimary;
+  final Color primaryContainer;
+  final Color secondary;
+  final Color onSecondary;
+  final Color tertiary;
+  final Color onTertiary;
+  final Color warning;
+  final Color error;
+  final Color onError;
+  final Color violet;
+  final Color orange;
+  final Color textPrimary;
+  final Color textSecondary;
+  final List<Color> curvePalette;
+
+  bool get isDark => brightness == Brightness.dark;
+}
+
+/// 深色配色：深空蓝黑底 + 电光蓝主色。
+const AppPalette kDarkPalette = AppPalette(
+  brightness: Brightness.dark,
+  background: Color(0xFF080D18),
+  surface: Color(0xFF101827),
+  surfaceHigh: Color(0xFF172235),
+  surfaceHigher: Color(0xFF1F2D44),
+  outline: Color(0xFF2C3D58),
+  primary: Color(0xFF4C8DFF),
+  onPrimary: Color(0xFFFFFFFF),
+  primaryContainer: Color(0xFF1B3158),
+  secondary: Color(0xFF22D3EE),
+  onSecondary: Color(0xFF041318),
+  tertiary: Color(0xFF34D399),
+  onTertiary: Color(0xFF04170F),
+  warning: Color(0xFFFBBF24),
+  error: Color(0xFFFF6B6B),
+  onError: Color(0xFF22080A),
+  violet: Color(0xFFC084FC),
+  orange: Color(0xFFFF8A4C),
+  textPrimary: Color(0xFFE9F0FA),
+  textSecondary: Color(0xFF93A4BB),
+  curvePalette: <Color>[
+    Color(0xFF4C8DFF),
+    Color(0xFFFF8A4C),
+    Color(0xFF34D399),
+    Color(0xFFC084FC),
+    Color(0xFFFBBF24),
+    Color(0xFF22D3EE),
+    Color(0xFFF472B6),
+    Color(0xFFA3E635),
+  ],
+);
+
+/// 浅色配色：白底 + 同色相压暗。
+const AppPalette kLightPalette = AppPalette(
+  brightness: Brightness.light,
+  background: Color(0xFFF4F6FA),
+  surface: Color(0xFFFFFFFF),
+  surfaceHigh: Color(0xFFEDF1F7),
+  surfaceHigher: Color(0xFFE2E8F1),
+  outline: Color(0xFFD2DAE5),
+  primary: Color(0xFF2563EB),
+  onPrimary: Color(0xFFFFFFFF),
+  primaryContainer: Color(0xFFDCE8FF),
+  secondary: Color(0xFF0E7490),
+  onSecondary: Color(0xFFFFFFFF),
+  tertiary: Color(0xFF0F9D74),
+  onTertiary: Color(0xFFFFFFFF),
+  warning: Color(0xFFB45309),
+  error: Color(0xFFD92D20),
+  onError: Color(0xFFFFFFFF),
+  violet: Color(0xFF7C3AED),
+  orange: Color(0xFFDC6320),
+  textPrimary: Color(0xFF0F1B2D),
+  textSecondary: Color(0xFF5A6B83),
+  curvePalette: <Color>[
+    Color(0xFF2563EB),
+    Color(0xFFDC6320),
+    Color(0xFF0F9D74),
+    Color(0xFF7C3AED),
+    Color(0xFFB45309),
+    Color(0xFF0E7490),
+    Color(0xFFDB2777),
+    Color(0xFF4D7C0F),
+  ],
+);
+
+abstract final class AppColors {
+  static AppPalette _active = kDarkPalette;
+
+  static AppPalette get active => _active;
+
+  static void apply(AppPalette palette) => _active = palette;
+
+  static Color get background => _active.background;
+  static Color get surface => _active.surface;
+  static Color get surfaceHigh => _active.surfaceHigh;
+  static Color get surfaceHigher => _active.surfaceHigher;
+  static Color get outline => _active.outline;
+  static Color get primary => _active.primary;
+  static Color get onPrimary => _active.onPrimary;
+  static Color get primaryContainer => _active.primaryContainer;
+  static Color get secondary => _active.secondary;
+  static Color get onSecondary => _active.onSecondary;
+  static Color get tertiary => _active.tertiary;
+  static Color get onTertiary => _active.onTertiary;
+  static Color get warning => _active.warning;
+  static Color get error => _active.error;
+  static Color get onError => _active.onError;
+  static Color get violet => _active.violet;
+  static Color get orange => _active.orange;
+  static Color get textPrimary => _active.textPrimary;
+  static Color get textSecondary => _active.textSecondary;
+  static List<Color> get curvePalette => _active.curvePalette;
+}
+
+abstract final class AppTheme {
+  static ThemeData of(AppPalette palette) {
+    final isDark = palette.isDark;
+    final colorScheme = ColorScheme(
+      brightness: palette.brightness,
+      primary: palette.primary,
+      onPrimary: palette.onPrimary,
+      primaryContainer: palette.primaryContainer,
+      onPrimaryContainer: palette.textPrimary,
+      secondary: palette.secondary,
+      onSecondary: palette.onSecondary,
+      tertiary: palette.tertiary,
+      onTertiary: palette.onTertiary,
+      error: palette.error,
+      onError: palette.onError,
+      surface: palette.surface,
+      onSurface: palette.textPrimary,
+      surfaceContainerHighest: palette.surfaceHigher,
+      outline: palette.outline,
+    );
+
+    final base = ThemeData(
+      useMaterial3: true,
+      brightness: palette.brightness,
+      colorScheme: colorScheme,
+      scaffoldBackgroundColor: palette.background,
+      canvasColor: palette.background,
+      splashFactory: isDark ? InkSparkle.splashFactory : InkRipple.splashFactory,
+    );
+
+    return base.copyWith(
+      textTheme: base.textTheme
+          .apply(
+            bodyColor: palette.textPrimary,
+            displayColor: palette.textPrimary,
+          )
+          .copyWith(
+            bodySmall: TextStyle(color: palette.textSecondary),
+            labelSmall: TextStyle(color: palette.textSecondary),
+          ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        centerTitle: false,
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: palette.surfaceHigh,
+        isDense: true,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 12,
+          vertical: 10,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: palette.outline),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: palette.outline),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: palette.primary, width: 1.4),
+        ),
+      ),
+      dividerTheme: DividerThemeData(
+        color: palette.outline,
+        thickness: 1,
+        space: 1,
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: palette.surfaceHigher,
+          borderRadius: BorderRadius.circular(8),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: palette.surfaceHigher,
+        contentTextStyle: TextStyle(color: palette.textPrimary),
+        behavior: SnackBarBehavior.floating,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: palette.surface,
+        indicatorColor: palette.primary.withValues(alpha: 0.18),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => TextStyle(
+            fontSize: 12,
+            fontWeight: states.contains(WidgetState.selected)
+                ? FontWeight.w600
+                : FontWeight.w400,
+            color: states.contains(WidgetState.selected)
+                ? palette.primary
+                : palette.textSecondary,
+          ),
+        ),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? palette.primary
+                : palette.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+}
