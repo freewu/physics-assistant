@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/experiments.dart';
+import '../l10n/app_i18n.dart';
 import '../state/app_appearance.dart';
 import '../state/settings_controller.dart';
 import '../theme/app_theme.dart';
@@ -23,8 +24,7 @@ class FavoritesPage extends StatefulWidget {
   State<FavoritesPage> createState() => _FavoritesPageState();
 }
 
-class _FavoritesPageState extends State<FavoritesPage>
-    with AppAppearanceAware {
+class _FavoritesPageState extends State<FavoritesPage> with AppAppearanceAware {
   @override
   void initState() {
     super.initState();
@@ -56,7 +56,7 @@ class _FavoritesPageState extends State<FavoritesPage>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '我的收藏',
+                t.favoritesTitle,
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 24,
@@ -65,11 +65,8 @@ class _FavoritesPageState extends State<FavoritesPage>
               ),
               const SizedBox(height: 4),
               Text(
-                '收藏的实验会保存在本地，下次打开可直接进入',
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 12,
-                ),
+                t.favoritesSubtitle,
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
             ],
           ),
@@ -80,11 +77,14 @@ class _FavoritesPageState extends State<FavoritesPage>
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.star_outline_rounded,
-                          size: 56, color: AppColors.textSecondary),
+                      Icon(
+                        Icons.star_outline_rounded,
+                        size: 56,
+                        color: AppColors.textSecondary,
+                      ),
                       const SizedBox(height: 12),
                       Text(
-                        '还没有收藏任何实验',
+                        t.favoritesEmptyTitle,
                         style: TextStyle(
                           color: AppColors.textPrimary,
                           fontSize: 16,
@@ -93,23 +93,24 @@ class _FavoritesPageState extends State<FavoritesPage>
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        '在实验卡片或详情页点击星标即可收藏',
+                        t.favoritesEmptyDesc,
                         style: TextStyle(
-                            color: AppColors.textSecondary, fontSize: 12),
+                          color: AppColors.textSecondary,
+                          fontSize: 12,
+                        ),
                       ),
                       const SizedBox(height: 16),
                       FilledButton.icon(
                         onPressed: widget.onBrowse,
                         icon: const Icon(Icons.science_rounded, size: 18),
-                        label: const Text('去实验库看看'),
+                        label: Text(t.favoritesBrowse),
                       ),
                     ],
                   ),
                 )
               : GridView.builder(
                   padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
-                  gridDelegate:
-                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 320,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,

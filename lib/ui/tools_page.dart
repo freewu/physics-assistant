@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/app_i18n.dart';
 import '../theme/app_theme.dart';
 
 /// 常用物理公式计算工具。
@@ -19,7 +20,7 @@ class ToolsPage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '物理计算工具',
+                t.toolsTitle,
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 24,
@@ -28,7 +29,7 @@ class ToolsPage extends StatelessWidget {
               ),
               const SizedBox(height: 4),
               Text(
-                '输入已知量即时得到结果，用于备课、讲题与课堂速算',
+                t.toolsSubtitle,
                 style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
               ),
             ],
@@ -40,12 +41,7 @@ class ToolsPage extends StatelessWidget {
             child: Wrap(
               spacing: 14,
               runSpacing: 14,
-              children: const [
-                _FallTool(),
-                _OhmTool(),
-                _LensTool(),
-                _EnergyTool(),
-              ],
+              children: [_FallTool(), _OhmTool(), _LensTool(), _EnergyTool()],
             ),
           ),
         ),
@@ -208,8 +204,9 @@ class _NumField extends StatelessWidget {
               child: TextField(
                 controller: controller,
                 onChanged: onChanged,
-                keyboardType:
-                    const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 style: TextStyle(
                   color: AppColors.textPrimary,
                   fontSize: 13,
@@ -217,12 +214,16 @@ class _NumField extends StatelessWidget {
                 ),
                 decoration: InputDecoration(
                   isDense: true,
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
                   suffixText: unit,
                   suffixStyle: TextStyle(
-                      color: AppColors.textSecondary, fontSize: 11),
-                  hintText: '输入数值',
+                    color: AppColors.textSecondary,
+                    fontSize: 11,
+                  ),
+                  hintText: t.inputValueHint,
                 ),
               ),
             ),
@@ -264,34 +265,37 @@ class _FallToolState extends State<_FallTool> {
   Widget build(BuildContext context) {
     final h = _parse(_h);
     final g = _parse(_g);
-    double? t, v;
+    double? time, v;
     if (h != null && g != null && h >= 0 && g > 0) {
-      t = math.sqrt(2 * h / g);
-      v = g * t;
+      time = math.sqrt(2 * h / g);
+      v = g * time;
     }
     return _ToolCard(
-      title: '自由落体计算',
-      subtitle: '由下落高度求时间与末速度',
+      title: t.toolFallTitle,
+      subtitle: t.toolFallSubtitle,
       icon: Icons.vertical_align_bottom_rounded,
       color: const Color(0xFF4C8DFF),
       formula: 'h = ½gt²,  v = gt = √(2gh)',
       inputs: [
         _NumField(
           controller: _h,
-          label: '下落高度 h',
+          label: t.labelHeightH,
           unit: 'm',
           onChanged: (_) => setState(() {}),
         ),
         _NumField(
           controller: _g,
-          label: '重力加速度 g',
+          label: t.labelGravityG,
           unit: 'm/s²',
           onChanged: (_) => setState(() {}),
         ),
       ],
       results: [
-        (label: '下落时间 t', value: t == null ? '—' : '${_fmt(t, digits: 3)} s'),
-        (label: '落地速度 v', value: v == null ? '—' : '${_fmt(v)} m/s'),
+        (
+          label: t.resultTimeT,
+          value: time == null ? '—' : '${_fmt(time, digits: 3)} s',
+        ),
+        (label: t.resultImpactV, value: v == null ? '—' : '${_fmt(v)} m/s'),
       ],
     );
   }
@@ -325,28 +329,31 @@ class _OhmToolState extends State<_OhmTool> {
       p = u * u / r;
     }
     return _ToolCard(
-      title: '欧姆定律计算',
-      subtitle: '由电压与电阻求电流和功率',
+      title: t.toolOhmTitle,
+      subtitle: t.toolOhmSubtitle,
       icon: Icons.electrical_services_rounded,
       color: const Color(0xFFF29E4C),
       formula: 'I = U/R,  P = U²/R = UI',
       inputs: [
         _NumField(
           controller: _u,
-          label: '电压 U',
+          label: t.labelVoltageU,
           unit: 'V',
           onChanged: (_) => setState(() {}),
         ),
         _NumField(
           controller: _r,
-          label: '电阻 R',
+          label: t.labelResistanceR,
           unit: 'Ω',
           onChanged: (_) => setState(() {}),
         ),
       ],
       results: [
-        (label: '电流 I', value: i == null ? '—' : '${_fmt(i, digits: 4)} A'),
-        (label: '功率 P', value: p == null ? '—' : '${_fmt(p)} W'),
+        (
+          label: t.resultCurrentI,
+          value: i == null ? '—' : '${_fmt(i, digits: 4)} A',
+        ),
+        (label: t.resultPowerP, value: p == null ? '—' : '${_fmt(p)} W'),
       ],
     );
   }
@@ -378,37 +385,40 @@ class _LensToolState extends State<_LensTool> {
     var note = '—';
     if (u != null && f != null && f > 0 && u > 0) {
       if ((u - f).abs() < 1e-9) {
-        note = '不成像（光线平行射出）';
+        note = t.lensNoImage;
       } else {
         v = u * f / (u - f);
         mag = v.abs() / u;
-        note = v > 0 ? '实像（倒立）' : '虚像（正立放大）';
+        note = v > 0 ? t.lensRealImage : t.lensVirtualImage;
       }
     }
     return _ToolCard(
-      title: '凸透镜成像',
-      subtitle: '由物距与焦距求像距和放大率',
+      title: t.toolLensTitle,
+      subtitle: t.toolLensSubtitle,
       icon: Icons.camera_rounded,
       color: const Color(0xFF7BD88F),
       formula: '1/f = 1/u + 1/v,  m = |v/u|',
       inputs: [
         _NumField(
           controller: _u,
-          label: '物距 u',
+          label: t.labelObjectU,
           unit: 'cm',
           onChanged: (_) => setState(() {}),
         ),
         _NumField(
           controller: _f,
-          label: '焦距 f',
+          label: t.labelFocalF,
           unit: 'cm',
           onChanged: (_) => setState(() {}),
         ),
       ],
       results: [
-        (label: '像距 v', value: v == null ? '—' : '${_fmt(v)} cm'),
-        (label: '放大率 m', value: mag == null ? '—' : '${_fmt(mag)} 倍'),
-        (label: '成像性质', value: note),
+        (label: t.resultImageV, value: v == null ? '—' : '${_fmt(v)} cm'),
+        (
+          label: t.resultMagnificationM,
+          value: mag == null ? '—' : '${_fmt(mag)} ${t.unitTimes}',
+        ),
+        (label: t.resultImageNature, value: note),
       ],
     );
   }
@@ -444,35 +454,38 @@ class _EnergyToolState extends State<_EnergyTool> {
     final ep = (m != null && h != null) ? m * g * h : null;
     final total = (ek != null && ep != null) ? ek + ep : null;
     return _ToolCard(
-      title: '机械能计算',
-      subtitle: '动能、重力势能与机械能总量',
+      title: t.toolEnergyTitle,
+      subtitle: t.toolEnergySubtitle,
       icon: Icons.bolt_rounded,
       color: const Color(0xFFB388FF),
       formula: 'Ek = ½mv²,  Ep = mgh,  E = Ek + Ep',
       inputs: [
         _NumField(
           controller: _m,
-          label: '质量 m',
+          label: t.labelMassM,
           unit: 'kg',
           onChanged: (_) => setState(() {}),
         ),
         _NumField(
           controller: _v,
-          label: '速度 v',
+          label: t.labelSpeedV,
           unit: 'm/s',
           onChanged: (_) => setState(() {}),
         ),
         _NumField(
           controller: _h,
-          label: '高度 h',
+          label: t.labelHeight,
           unit: 'm',
           onChanged: (_) => setState(() {}),
         ),
       ],
       results: [
-        (label: '动能 Ek', value: ek == null ? '—' : '${_fmt(ek)} J'),
-        (label: '重力势能 Ep', value: ep == null ? '—' : '${_fmt(ep)} J'),
-        (label: '机械能 E', value: total == null ? '—' : '${_fmt(total)} J'),
+        (label: t.resultKineticEk, value: ek == null ? '—' : '${_fmt(ek)} J'),
+        (label: t.resultPotentialEp, value: ep == null ? '—' : '${_fmt(ep)} J'),
+        (
+          label: t.resultTotalE,
+          value: total == null ? '—' : '${_fmt(total)} J',
+        ),
       ],
     );
   }

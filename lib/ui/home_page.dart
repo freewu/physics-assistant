@@ -64,12 +64,14 @@ class _HomePageState extends State<HomePage> with AppAppearanceAware {
       children: [
         LibraryPage(
           settings: widget.settings,
-          onOpenExperiment: (exp) => openExperiment(context, widget.settings, exp),
+          onOpenExperiment: (exp) =>
+              openExperiment(context, widget.settings, exp),
         ),
-        const ToolsPage(),
+        ToolsPage(key: ValueKey(widget.settings.language)),
         FavoritesPage(
           settings: widget.settings,
-          onOpenExperiment: (exp) => openExperiment(context, widget.settings, exp),
+          onOpenExperiment: (exp) =>
+              openExperiment(context, widget.settings, exp),
           onBrowse: () => _select(0),
         ),
         SettingsPage(settings: widget.settings),
@@ -97,26 +99,26 @@ class _HomePageState extends State<HomePage> with AppAppearanceAware {
         indicatorColor: AppColors.primaryContainer,
         selectedIndex: _tab,
         onDestinationSelected: _select,
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.science_outlined),
-            selectedIcon: Icon(Icons.science_rounded),
-            label: '实验',
+            icon: const Icon(Icons.science_outlined),
+            selectedIcon: const Icon(Icons.science_rounded),
+            label: t.navExperiments,
           ),
           NavigationDestination(
-            icon: Icon(Icons.calculate_outlined),
-            selectedIcon: Icon(Icons.calculate_rounded),
-            label: '工具',
+            icon: const Icon(Icons.calculate_outlined),
+            selectedIcon: const Icon(Icons.calculate_rounded),
+            label: t.navTools,
           ),
           NavigationDestination(
-            icon: Icon(Icons.star_outline_rounded),
-            selectedIcon: Icon(Icons.star_rounded),
-            label: '收藏',
+            icon: const Icon(Icons.star_outline_rounded),
+            selectedIcon: const Icon(Icons.star_rounded),
+            label: t.navFavorites,
           ),
           NavigationDestination(
-            icon: Icon(Icons.settings_outlined),
-            selectedIcon: Icon(Icons.settings_rounded),
-            label: '设置',
+            icon: const Icon(Icons.settings_outlined),
+            selectedIcon: const Icon(Icons.settings_rounded),
+            label: t.navSettings,
           ),
         ],
       ),
@@ -163,8 +165,11 @@ class _SideBar extends StatelessWidget {
                         ),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.bolt_rounded,
-                          color: Colors.white, size: 22),
+                      child: const Icon(
+                        Icons.bolt_rounded,
+                        color: Colors.white,
+                        size: 22,
+                      ),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
@@ -198,8 +203,10 @@ class _SideBar extends StatelessWidget {
                 borderRadius: BorderRadius.circular(12),
                 onTap: () => onSelect(i),
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 11,
+                  ),
                   decoration: BoxDecoration(
                     color: tab == i
                         ? AppColors.primaryContainer
@@ -216,15 +223,20 @@ class _SideBar extends StatelessWidget {
                             : AppColors.textSecondary,
                       ),
                       const SizedBox(width: 10),
-                      Text(
-                        items[i].$2,
-                        style: TextStyle(
-                          color: tab == i
-                              ? AppColors.textPrimary
-                              : AppColors.textSecondary,
-                          fontSize: 14,
-                          fontWeight:
-                              tab == i ? FontWeight.w600 : FontWeight.w400,
+                      Expanded(
+                        child: Text(
+                          items[i].$2,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: tab == i
+                                ? AppColors.textPrimary
+                                : AppColors.textSecondary,
+                            fontSize: 14,
+                            fontWeight: tab == i
+                                ? FontWeight.w600
+                                : FontWeight.w400,
+                          ),
                         ),
                       ),
                     ],
@@ -236,7 +248,7 @@ class _SideBar extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              '118 组实验 · 离线可用',
+              t.sidebarFooter,
               style: TextStyle(color: AppColors.textSecondary, fontSize: 11),
             ),
           ),

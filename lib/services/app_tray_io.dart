@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:tray_manager/tray_manager.dart';
 import 'package:window_manager/window_manager.dart';
 
+import '../l10n/app_language.dart';
 import '../l10n/app_strings.dart';
 import '../state/settings_controller.dart';
 import 'app_tray_base.dart';
@@ -12,14 +13,30 @@ import 'app_tray_base.dart';
 AppTray createTray(SettingsController settings) => _DesktopTray(settings);
 
 const int _kRadioGroupAppearance = 1;
+const int _kRadioGroupLanguage = 2;
 
 const String _kAppIconAsset = 'assets/icons/tray_icon.png';
 const String _kShowIconAsset = 'assets/icons/tray_menu_show.png';
+const String _kLanguageIconAsset = 'assets/icons/tray_menu_language.png';
+const String _kLanguageZhIconAsset = 'assets/icons/tray_menu_language_zh.png';
+const String _kLanguageZhHantIconAsset =
+    'assets/icons/tray_menu_language_zh_hant.png';
+const String _kLanguageEnIconAsset = 'assets/icons/tray_menu_language_en.png';
+const String _kLanguageJaIconAsset = 'assets/icons/tray_menu_language_ja.png';
+const String _kLanguageEsIconAsset = 'assets/icons/tray_menu_language_es.png';
 const String _kAppearanceIconAsset = 'assets/icons/tray_menu_appearance.png';
 const String _kThemeSystemIconAsset = 'assets/icons/tray_menu_theme_system.png';
 const String _kThemeLightIconAsset = 'assets/icons/tray_menu_theme_light.png';
 const String _kThemeDarkIconAsset = 'assets/icons/tray_menu_theme_dark.png';
 const String _kExitIconAsset = 'assets/icons/tray_menu_exit.png';
+
+String _languageIconAsset(AppLanguage language) => switch (language) {
+  AppLanguage.zhHans => _kLanguageZhIconAsset,
+  AppLanguage.zhHant => _kLanguageZhHantIconAsset,
+  AppLanguage.en => _kLanguageEnIconAsset,
+  AppLanguage.ja => _kLanguageJaIconAsset,
+  AppLanguage.es => _kLanguageEsIconAsset,
+};
 
 String _themeIconAsset(AppThemeMode mode) => switch (mode) {
   AppThemeMode.system => _kThemeSystemIconAsset,
@@ -31,7 +48,7 @@ class _DesktopTray implements AppTray {
   _DesktopTray(this._settings);
 
   final SettingsController _settings;
-  final AppStrings _strings = const AppStrings();
+  AppStrings get _strings => AppStrings(_settings.language);
 
   TrayIcon? _tray;
   Menu? _menu;
@@ -78,6 +95,7 @@ class _DesktopTray implements AppTray {
     try {
       final menu = Menu.create();
       if (menu == null) return;
+      tray.setTooltip(_strings.trayVersion);
 
       final versionItem = MenuItem.createWithLabelAndType(
         _strings.trayVersion,
@@ -90,12 +108,38 @@ class _DesktopTray implements AppTray {
       }
       menu.addSeparator();
 
-      final showItem = _item(_strings.trayShow, MenuItemType.normal, _showWindow);
+      final showItem = _item(
+        _strings.trayShow,
+        MenuItemType.normal,
+        _showWindow,
+      );
       if (showItem != null) {
         menu.addItem(showItem);
         _attachIcon(showItem, _kShowIconAsset);
       }
       menu.addSeparator();
+
+      final languageMenu = Menu.create();
+      if (languageMenu != null) {
+        for (final lang in AppLanguage.values) {
+          final item = _radioItem(
+            lang.nativeName,
+            group: _kRadioGroupLanguage,
+            checked: _settings.language == lang,
+            onTap: () => unawaited(_settings.setLanguage(lang)),
+          );
+          if (item != null) {
+            languageMenu.addItem(item);
+            _attachIcon(item, _languageIconAsset(lang));
+          }
+        }
+        _addSubmenu(
+          menu,
+          languageMenu,
+          _strings.trayLanguage,
+          _kLanguageIconAsset,
+        );
+      }
 
       final appearanceMenu = Menu.create();
       if (appearanceMenu != null) {

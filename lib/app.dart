@@ -33,6 +33,7 @@ class _PhysicsAppState extends State<PhysicsApp> with WidgetsBindingObserver {
   late final bool _ownsSettings = widget.settings == null;
 
   Brightness? _appliedBrightness;
+  AppLanguage? _appliedLanguage;
   AppTray? _tray;
 
   @override
@@ -74,6 +75,10 @@ class _PhysicsAppState extends State<PhysicsApp> with WidgetsBindingObserver {
       AppColors.apply(palette);
       changed = true;
     }
+    if (_settings.language != _appliedLanguage) {
+      _appliedLanguage = _settings.language;
+      changed = true;
+    }
     if (changed) appAppearanceRevision.value++;
     if (mounted) setState(() {});
   }
@@ -83,6 +88,7 @@ class _PhysicsAppState extends State<PhysicsApp> with WidgetsBindingObserver {
       WidgetsBinding.instance.platformDispatcher.platformBrightness,
     );
     _appliedBrightness = palette.brightness;
+    _appliedLanguage = _settings.language;
     AppColors.apply(palette);
   }
 

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/experiments.dart';
+import '../l10n/app_i18n.dart';
 import '../state/app_appearance.dart';
 import '../state/settings_controller.dart';
 import '../theme/app_theme.dart';
@@ -14,10 +15,8 @@ void openExperiment(
 ) {
   Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => ExperimentDetailPage(
-        settings: settings,
-        experiment: experiment,
-      ),
+      builder: (_) =>
+          ExperimentDetailPage(settings: settings, experiment: experiment),
     ),
   );
 }
@@ -213,10 +212,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
           const SizedBox(height: 12),
           _stepsCard(),
         ],
-        if (_exp.tags.isNotEmpty) ...[
-          const SizedBox(height: 12),
-          _tagsCard(),
-        ],
+        if (_exp.tags.isNotEmpty) ...[const SizedBox(height: 12), _tagsCard()],
       ],
     );
     if (shrink) {
@@ -279,7 +275,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
                     Icon(cat.icon, size: 13, color: cat.color),
                     const SizedBox(width: 4),
                     Text(
-                      cat.label,
+                      t.categoryLabel(cat),
                       style: TextStyle(
                         color: cat.color,
                         fontSize: 11,
@@ -311,7 +307,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionTitle('核心公式', icon: Icons.functions_rounded),
+          _sectionTitle(t.detailFormula, icon: Icons.functions_rounded),
           const SizedBox(height: 10),
           Container(
             width: double.infinity,
@@ -342,7 +338,12 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
         children: [
           Row(
             children: [
-              Expanded(child: _sectionTitle('实时数据', icon: Icons.sensors_rounded)),
+              Expanded(
+                child: _sectionTitle(
+                  t.detailReadout,
+                  icon: Icons.sensors_rounded,
+                ),
+              ),
               Container(
                 width: 7,
                 height: 7,
@@ -355,11 +356,8 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
               ),
               const SizedBox(width: 5),
               Text(
-                _telemetry.isNotEmpty ? '实时更新' : '等待场景',
-                style: TextStyle(
-                  color: AppColors.textSecondary,
-                  fontSize: 10,
-                ),
+                _telemetry.isNotEmpty ? t.liveUpdating : t.waitingScene,
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 10),
               ),
             ],
           ),
@@ -367,8 +365,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
           LayoutBuilder(
             builder: (context, constraints) {
               final cols = constraints.maxWidth >= 320 ? 2 : 1;
-              final width =
-                  (constraints.maxWidth - (cols - 1) * 8) / cols;
+              final width = (constraints.maxWidth - (cols - 1) * 8) / cols;
               return Wrap(
                 spacing: 8,
                 runSpacing: 8,
@@ -378,7 +375,9 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
                       width: width,
                       child: Container(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 9),
+                          horizontal: 10,
+                          vertical: 9,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.surfaceHigh,
                           borderRadius: BorderRadius.circular(10),
@@ -428,12 +427,15 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
           Row(
             children: [
               Expanded(
-                child: _sectionTitle('参数调节', icon: Icons.tune_rounded),
+                child: _sectionTitle(t.detailParams, icon: Icons.tune_rounded),
               ),
               TextButton.icon(
                 onPressed: _resetParams,
                 icon: const Icon(Icons.restart_alt_rounded, size: 15),
-                label: const Text('恢复默认', style: TextStyle(fontSize: 11)),
+                label: Text(
+                  t.restoreDefault,
+                  style: const TextStyle(fontSize: 11),
+                ),
                 style: TextButton.styleFrom(
                   foregroundColor: AppColors.textSecondary,
                   padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -468,15 +470,11 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
                   param.label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    color: AppColors.textPrimary,
-                    fontSize: 12,
-                  ),
+                  style: TextStyle(color: AppColors.textPrimary, fontSize: 12),
                 ),
               ),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                 decoration: BoxDecoration(
                   color: AppColors.primaryContainer,
                   borderRadius: BorderRadius.circular(6),
@@ -498,8 +496,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
               data: SliderTheme.of(context).copyWith(
                 trackHeight: 3,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 7),
-                overlayShape:
-                    const RoundSliderOverlayShape(overlayRadius: 14),
+                overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
                 activeTrackColor: AppColors.primary,
                 inactiveTrackColor: AppColors.outline,
                 thumbColor: AppColors.primary,
@@ -508,7 +505,8 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
                 value: param.clamp(value),
                 min: param.min,
                 max: param.max,
-                divisions: divisions != null && divisions > 0 && divisions <= 400
+                divisions:
+                    divisions != null && divisions > 0 && divisions <= 400
                     ? divisions
                     : null,
                 onChanged: (v) => _setParam(param, v),
@@ -518,9 +516,8 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
             Padding(
               padding: const EdgeInsets.only(top: 6, bottom: 4),
               child: Text(
-                '该参数为固定值',
-                style:
-                    TextStyle(color: AppColors.textSecondary, fontSize: 11),
+                t.fixedParam,
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 11),
               ),
             ),
         ],
@@ -529,13 +526,19 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
   }
 
   Widget _stepsCard() {
+    final steps = identical(_exp.steps, ExperimentInfo.defaultSteps)
+        ? t.defaultSteps
+        : _exp.steps;
     return _card(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionTitle('实验步骤', icon: Icons.format_list_numbered_rounded),
+          _sectionTitle(
+            t.detailSteps,
+            icon: Icons.format_list_numbered_rounded,
+          ),
           const SizedBox(height: 10),
-          for (var i = 0; i < _exp.steps.length; i++)
+          for (var i = 0; i < steps.length; i++)
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Row(
@@ -561,7 +564,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      _exp.steps[i],
+                      steps[i],
                       style: TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,
@@ -583,7 +586,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _sectionTitle('知识点', icon: Icons.local_offer_rounded),
+          _sectionTitle(t.detailTags, icon: Icons.local_offer_rounded),
           const SizedBox(height: 10),
           Wrap(
             spacing: 6,
@@ -591,8 +594,10 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
             children: [
               for (final tag in _exp.tags)
                 Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 9,
+                    vertical: 5,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.surfaceHigh,
                     borderRadius: BorderRadius.circular(6),
@@ -635,7 +640,7 @@ class _TopBar extends StatelessWidget {
             onPressed: () => Navigator.of(context).maybePop(),
             icon: const Icon(Icons.arrow_back_rounded),
             color: AppColors.textPrimary,
-            tooltip: '返回',
+            tooltip: t.back,
           ),
           const SizedBox(width: 4),
           Expanded(
@@ -653,7 +658,7 @@ class _TopBar extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  '${experiment.category.label} · 3D 交互实验',
+                  '${t.categoryLabel(experiment.category)}${t.detailSubtitleSuffix}',
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 11,
@@ -664,7 +669,7 @@ class _TopBar extends StatelessWidget {
           ),
           IconButton(
             onPressed: onFavorite,
-            tooltip: fav ? '取消收藏' : '收藏',
+            tooltip: fav ? t.unfavorite : t.favorite,
             icon: Icon(
               fav ? Icons.star_rounded : Icons.star_outline_rounded,
               color: fav ? AppColors.warning : AppColors.textSecondary,
@@ -717,7 +722,7 @@ class _SceneSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  ready ? '3D 场景已就绪' : '3D 场景',
+                  ready ? t.sceneReady : t.scene3d,
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 12,
@@ -725,7 +730,7 @@ class _SceneSection extends StatelessWidget {
                 ),
                 const Spacer(),
                 Text(
-                  '拖动旋转 · 滚轮缩放 · 右键平移',
+                  t.sceneControlsHint,
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 11,
@@ -736,13 +741,13 @@ class _SceneSection extends StatelessWidget {
                   icon: playing
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
-                  label: playing ? '暂停' : '播放',
+                  label: playing ? t.pause : t.play,
                   onTap: onTogglePlay,
                 ),
                 const SizedBox(width: 6),
                 _ToolButton(
                   icon: Icons.refresh_rounded,
-                  label: '重置',
+                  label: t.reset,
                   onTap: onReset,
                 ),
               ],
@@ -785,10 +790,7 @@ class _ToolButton extends StatelessWidget {
             const SizedBox(width: 4),
             Text(
               label,
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 11,
-              ),
+              style: TextStyle(color: AppColors.textPrimary, fontSize: 11),
             ),
           ],
         ),

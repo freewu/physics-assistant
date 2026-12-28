@@ -74,7 +74,7 @@ class _LibraryPageState extends State<LibraryPage> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '共 ${kExperiments.length} 组 3D 交互实验 · 拖动调节参数，实时观察现象与读数',
+                      t.experimentCount(kExperiments.length),
                       style: TextStyle(
                         color: AppColors.textSecondary,
                         fontSize: 12,
@@ -89,7 +89,7 @@ class _LibraryPageState extends State<LibraryPage> {
                   controller: _search,
                   onChanged: (v) => setState(() => _query = v),
                   decoration: InputDecoration(
-                    hintText: '搜索实验、公式或知识点',
+                    hintText: t.searchHint,
                     prefixIcon: const Icon(Icons.search_rounded, size: 20),
                     suffixIcon: _query.isEmpty
                         ? null
@@ -113,9 +113,13 @@ class _LibraryPageState extends State<LibraryPage> {
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 24),
             children: [
-              _categoryChip(null, '全部', kExperiments.length),
+              _categoryChip(null, t.all, kExperiments.length),
               for (final cat in ExperimentCategory.values)
-                _categoryChip(cat, cat.label, experimentsIn(cat).length),
+                _categoryChip(
+                  cat,
+                  t.categoryLabel(cat),
+                  experimentsIn(cat).length,
+                ),
             ],
           ),
         ),
@@ -126,7 +130,7 @@ class _LibraryPageState extends State<LibraryPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '最近实验',
+                  t.recentExperiments,
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 12,
@@ -142,12 +146,17 @@ class _LibraryPageState extends State<LibraryPage> {
                       ActionChip(
                         backgroundColor: AppColors.surfaceHigh,
                         side: BorderSide(color: AppColors.outline),
-                        avatar: Icon(exp.category.icon,
-                            size: 16, color: exp.category.color),
+                        avatar: Icon(
+                          exp.category.icon,
+                          size: 16,
+                          color: exp.category.color,
+                        ),
                         label: Text(
                           exp.title,
                           style: TextStyle(
-                              color: AppColors.textPrimary, fontSize: 12),
+                            color: AppColors.textPrimary,
+                            fontSize: 12,
+                          ),
                         ),
                         onPressed: () => widget.onOpenExperiment(exp),
                       ),
@@ -161,14 +170,13 @@ class _LibraryPageState extends State<LibraryPage> {
           child: list.isEmpty
               ? Center(
                   child: Text(
-                    '没有找到匹配的实验',
+                    t.noMatchingExperiments,
                     style: TextStyle(color: AppColors.textSecondary),
                   ),
                 )
               : GridView.builder(
                   padding: const EdgeInsets.fromLTRB(24, 4, 24, 24),
-                  gridDelegate:
-                      const SliverGridDelegateWithMaxCrossAxisExtent(
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 320,
                     mainAxisSpacing: 12,
                     crossAxisSpacing: 12,
@@ -204,15 +212,17 @@ class _LibraryPageState extends State<LibraryPage> {
                 ? color.withValues(alpha: 0.18)
                 : AppColors.surfaceHigh,
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: selected ? color : AppColors.outline,
-            ),
+            border: Border.all(color: selected ? color : AppColors.outline),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               if (cat != null) ...[
-                Icon(cat.icon, size: 15, color: selected ? color : AppColors.textSecondary),
+                Icon(
+                  cat.icon,
+                  size: 15,
+                  color: selected ? color : AppColors.textSecondary,
+                ),
                 const SizedBox(width: 6),
               ],
               Text(

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
+import 'l10n/app_language.dart';
 import 'state/settings_controller.dart';
 
 void main() {
@@ -11,6 +12,7 @@ void main() {
     PhysicsApp(
       settings: SettingsController(
         themeMode: AppThemeMode.fromCode(query['theme']) ?? AppThemeMode.system,
+        language: AppLanguage.fromCode(query['lang']) ?? AppLanguage.zhHans,
       ),
       initialTab: switch (page) {
         'tools' => 1,

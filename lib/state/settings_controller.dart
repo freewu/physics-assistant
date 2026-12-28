@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../l10n/app_language.dart';
 import '../services/settings_store.dart';
 import '../theme/app_theme.dart';
 
@@ -27,17 +28,19 @@ enum AppThemeMode {
   }
 }
 
-/// 应用设置：主题模式、收藏、最近实验与实验参数草稿。
+/// 应用设置：界面语言、主题模式、收藏、最近实验与实验参数草稿。
 class SettingsController extends ChangeNotifier {
   SettingsController({
     SettingsStore? store,
     this.themeMode = AppThemeMode.system,
+    this.language = AppLanguage.zhHans,
   }) : _store = store ?? defaultStore ?? const SettingsStore();
 
   @visibleForTesting
   static SettingsStore? defaultStore;
 
   static const String _themeKey = 'theme_mode';
+  static const String _languageKey = 'language';
   static const String _favoritesKey = 'favorite_experiments';
   static const String _recentKey = 'recent_experiments';
   static const String _paramsPrefix = 'params.';
@@ -46,6 +49,9 @@ class SettingsController extends ChangeNotifier {
   final SettingsStore _store;
 
   AppThemeMode themeMode;
+
+  /// 界面语言（简 / 繁 / 英 / 日 / 西）。
+  AppLanguage language;
 
   /// 收藏的实验 id。
   final List<String> favorites = <String>[];
@@ -73,6 +79,12 @@ class SettingsController extends ChangeNotifier {
     final storedMode = AppThemeMode.fromCode(values[_themeKey]);
     if (storedMode != null && storedMode != themeMode) {
       themeMode = storedMode;
+      changed = true;
+    }
+
+    final storedLanguage = AppLanguage.fromCode(values[_languageKey]);
+    if (storedLanguage != null && storedLanguage != language) {
+      language = storedLanguage;
       changed = true;
     }
 
@@ -126,6 +138,13 @@ class SettingsController extends ChangeNotifier {
     await _store.write(_themeKey, mode.code);
   }
 
+  Future<void> setLanguage(AppLanguage value) async {
+    if (value == language) return;
+    language = value;
+    notifyListeners();
+    await _store.write(_languageKey, value.code);
+  }
+
   bool isFavorite(String id) => favorites.contains(id);
 
   Future<void> toggleFavorite(String id) async {
@@ -147,7 +166,10 @@ class SettingsController extends ChangeNotifier {
   }
 
   void updateParam(String experimentId, String key, double value) {
-    final draft = paramDrafts.putIfAbsent(experimentId, () => <String, double>{});
+    final draft = paramDrafts.putIfAbsent(
+      experimentId,
+      () => <String, double>{},
+    );
     draft[key] = value;
     _paramTimers[experimentId]?.cancel();
     _paramTimers[experimentId] = Timer(const Duration(milliseconds: 400), () {

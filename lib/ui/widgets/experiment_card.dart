@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/experiment.dart';
+import '../../l10n/app_i18n.dart';
 import '../../state/settings_controller.dart';
 import '../../theme/app_theme.dart';
 
@@ -50,7 +51,7 @@ class ExperimentCard extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      cat.label,
+                      t.categoryLabel(cat),
                       style: TextStyle(
                         color: cat.color,
                         fontSize: 12,
@@ -66,7 +67,9 @@ class ExperimentCard extends StatelessWidget {
                       child: Icon(
                         fav ? Icons.star_rounded : Icons.star_outline_rounded,
                         size: 20,
-                        color: fav ? AppColors.warning : AppColors.textSecondary,
+                        color: fav
+                            ? AppColors.warning
+                            : AppColors.textSecondary,
                       ),
                     ),
                   ),
@@ -97,16 +100,21 @@ class ExperimentCard extends StatelessWidget {
               const Spacer(),
               const SizedBox(height: 10),
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.surfaceHigh,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.functions_rounded,
-                        size: 14, color: AppColors.secondary),
+                    Icon(
+                      Icons.functions_rounded,
+                      size: 14,
+                      color: AppColors.secondary,
+                    ),
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(

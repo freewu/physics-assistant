@@ -18,7 +18,8 @@ Flutter + three.js 构建的物理 3D 交互实验应用，内置 **118 组** �
 - **实验详情**：left 3D 场景（three.js 实时渲染，支持旋转/缩放/平移），右侧参数滑块实时驱动模型与读数，展示核心公式、实验步骤与知识点；参数草稿自动保存。
 - **计算工具**：自由落体、欧姆定律、凸透镜成像、机械能四个即时计算器。
 - **收藏**：本地保存常用实验。
-- **设置**：深色 / 浅色 / 跟随系统主题，本地数据管理，系统托盘菜单（桌面端）。
+- **设置**：深色 / 浅色 / 跟随系统主题，界面语言（简体中文 / 繁體中文 / English / 日本語 / Español），本地数据管理。
+- **系统托盘**（桌面端）：显示主窗口、切换界面语言（简 / 繁 / 英 / 日 / 西）、切换外观主题、退出。
 
 ## 运行与构建（使用 just 管理）
 
@@ -60,7 +61,7 @@ just release 1.1.0        # 检查、改版本、提交、打标签并推送
 
 应用图标由根目录 `logo.jpg` 生成，更新图标后执行 `python tools/generate_icons.py` 即可同步到 Windows / Android / iOS / macOS / Web 与托盘图标。
 
-Web 端支持启动参数：`?page=experiments|tools|favorites|settings`、`?experiment=lever`、`?theme=light|dark|system`。
+Web 端支持启动参数：`?page=experiments|tools|favorites|settings`、`?experiment=lever`、`?theme=light|dark|system`、`?lang=zh_Hans|zh_Hant|en|ja|es`。
 
 ## 目录结构
 
@@ -69,6 +70,7 @@ assets/scene/              three.js r149、公共绘制引擎、场景脚本与�
 lib/app.dart               应用根（主题同步、托盘）
 lib/main.dart              入口与 URL 参数
 lib/data/                  118 组实验目录（7 个分类文件）
+lib/l10n/                  多语言文案（简 / 繁 / 英 / 日 / 西）
 lib/ui/                    主框架、实验库、详情、收藏、工具、设置
 lib/ui/scene/              场景宿主（Web iframe / 桌面·移动 WebView / 降级占位）
 lib/state/                 设置与外观状态
