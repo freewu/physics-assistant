@@ -58,6 +58,8 @@ just release 1.1.0        # 检查、改版本、提交、打标签并推送
 - 开启 Windows **开发者模式**（设置 → 系统 → 开发者选项），以允许 Flutter 创建插件符号链接。
 - 安装 **NuGet CLI** 并将 `nuget.exe` 加入 PATH（`flutter_inappwebview_windows` 构建时需要下载 WebView2 / WIL / nlohmann.json）。当前机器已安装至 `C:\Users\24358\tools\nuget` 并写入用户 PATH，新开终端后生效。
 
+应用图标由根目录 `logo.jpg` 生成，更新图标后执行 `python tools/generate_icons.py` 即可同步到 Windows / Android / iOS / macOS / Web 与托盘图标。
+
 Web 端支持启动参数：`?page=experiments|tools|favorites|settings`、`?experiment=lever`、`?theme=light|dark|system`。
 
 ## 目录结构
