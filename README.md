@@ -39,6 +39,11 @@ just release 1.1.0        # 检查、改版本、提交、打标签并推送
 
 直接使用 Flutter 命令同样可行：`flutter pub get`、`flutter run -d chrome`、`flutter build web --release`。
 
+### Windows 桌面构建前置条件
+
+- 开启 Windows **开发者模式**（设置 → 系统 → 开发者选项），以允许 Flutter 创建插件符号链接。
+- 安装 **NuGet CLI** 并将 `nuget.exe` 加入 PATH（`flutter_inappwebview_windows` 构建时需要下载 WebView2 / WIL / nlohmann.json）。当前机器已安装至 `C:\Users\24358\tools\nuget` 并写入用户 PATH，新开终端后生效。
+
 Web 端支持启动参数：`?page=experiments|tools|favorites|settings`、`?experiment=lever`、`?theme=light|dark|system`。
 
 ## 目录结构

@@ -7,6 +7,7 @@
 - 项目统一用 `just` 管理：依赖 `just deps`、调试 `just web` / `just dev`、检查 `just check`、构建 `just build-web` / `just build-windows` 等，完整列表执行 `just`。
 - 提交信息使用清晰的动词开头（如 `feat: ...`、`fix: ...`、`docs: ...`、`chore: ...`）。
 - 不要推送 `build/`、`.dart_tool/`、`.idea/` 等生成物。
+- Windows 桌面构建需要：开启系统「开发者模式」（插件符号链接）并安装 NuGet CLI 到 PATH（`flutter_inappwebview_windows` 依赖）；GitHub Actions 的 Windows 任务同样需先安装 NuGet。
 
 ## 2. 收到「修改版本号」指令时执行发版流程
 
