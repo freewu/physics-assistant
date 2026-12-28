@@ -39,6 +39,20 @@ just release 1.1.0        # 检查、改版本、提交、打标签并推送
 
 直接使用 Flutter 命令同样可行：`flutter pub get`、`flutter run -d chrome`、`flutter build web --release`。
 
+### 发版与五平台构建
+
+推送 `v*` 标签后，`.github/workflows/release.yml` 会自动执行五项校验（标签与版本号一致性、格式、analyze、test）并并行构建五平台产物，上传到对应标签的 GitHub Release Assets：
+
+| 平台 | 产物 |
+| --- | --- |
+| Windows | `physics-assistant-windows-x64.zip` |
+| Linux | `physics-assistant-linux-x64.tar.gz` |
+| macOS | `physics-assistant-macos-universal.zip` |
+| iOS | `physics-assistant-ios-unsigned.ipa`（无签名） |
+| Android | `physics-assistant-android.apk`、`physics-assistant-android.aab` |
+
+本地一键发版：`just release 1.1.0`（检查 → 改版本 → 提交 → 打标签 → 推送），随后在 GitHub Release 补充版本说明即可。
+
 ### Windows 桌面构建前置条件
 
 - 开启 Windows **开发者模式**（设置 → 系统 → 开发者选项），以允许 Flutter 创建插件符号链接。
