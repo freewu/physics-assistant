@@ -61,6 +61,8 @@ just release 1.1.0        # 检查、改版本、提交、打标签并推送
 
 应用图标由根目录 `logo.jpg` 生成，更新图标后执行 `python tools/generate_icons.py` 即可同步到 Windows / Android / iOS / macOS / Web 与托盘图标。
 
+实验内容（标题、简介、公式、参数 / 读数标签、标签等 118 组数据）的多语言文案以 `tools/data/experiment_i18n.json` 为源，修改后执行 `python tools/generate_experiment_i18n.py` 重新生成 `lib/data/experiment_i18n_data.dart`。
+
 Web 端支持启动参数：`?page=experiments|tools|favorites|settings`、`?experiment=lever`、`?theme=light|dark|system`、`?lang=zh_Hans|zh_Hant|en|ja|es`。
 
 ## 目录结构
@@ -69,8 +71,8 @@ Web 端支持启动参数：`?page=experiments|tools|favorites|settings`、`?exp
 assets/scene/              three.js r149、公共绘制引擎、场景脚本与播放器页面
 lib/app.dart               应用根（主题同步、托盘）
 lib/main.dart              入口与 URL 参数
-lib/data/                  118 组实验目录（7 个分类文件）
-lib/l10n/                  多语言文案（简 / 繁 / 英 / 日 / 西）
+lib/data/                  118 组实验目录（7 个分类文件）与多语言译文
+lib/l10n/                  多语言界面文案（简 / 繁 / 英 / 日 / 西）
 lib/ui/                    主框架、实验库、详情、收藏、工具、设置
 lib/ui/scene/              场景宿主（Web iframe / 桌面·移动 WebView / 降级占位）
 lib/state/                 设置与外观状态

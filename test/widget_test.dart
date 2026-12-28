@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:physics_assistant/app.dart';
+import 'package:physics_assistant/data/experiments.dart';
 import 'package:physics_assistant/l10n/app_language.dart';
 import 'package:physics_assistant/services/settings_store.dart';
 import 'package:physics_assistant/state/settings_controller.dart';
@@ -64,6 +65,59 @@ void main() {
     final second = SettingsController(store: store);
     await second.load();
     expect(second.language, AppLanguage.ja);
+  });
+
+  test('118 组实验内容均具备多语言文案', () {
+    final cjk = RegExp(r'[\u3400-\u9fff]');
+    expect(kExperiments.length, 118);
+    for (final e in kExperiments) {
+      for (final lang in [
+        AppLanguage.zhHant,
+        AppLanguage.en,
+        AppLanguage.ja,
+        AppLanguage.es,
+      ]) {
+        final tr = translationOf(e, lang);
+        expect(tr, isNotNull, reason: '${e.id}/${lang.code}');
+        expect(e.localizedTitle(lang), isNotEmpty);
+        expect(e.localizedDescription(lang), isNotEmpty);
+        expect(e.localizedFormula(lang), isNotEmpty);
+        expect(e.localizedTags(lang).length, e.tags.length);
+        for (final p in e.params) {
+          expect(e.localizedParamLabel(p.key, lang), isNotEmpty);
+        }
+        for (final r in e.readouts) {
+          expect(e.localizedReadoutLabel(r.key, lang), isNotEmpty);
+        }
+        if (lang == AppLanguage.en || lang == AppLanguage.es) {
+          expect(
+            cjk.hasMatch(e.localizedTitle(lang)),
+            isFalse,
+            reason: '${e.id}/${lang.code} title',
+          );
+          expect(
+            cjk.hasMatch(e.localizedDescription(lang)),
+            isFalse,
+            reason: '${e.id}/${lang.code} desc',
+          );
+          expect(
+            cjk.hasMatch(e.localizedFormula(lang)),
+            isFalse,
+            reason: '${e.id}/${lang.code} formula',
+          );
+        }
+      }
+    }
+  });
+
+  test('实验搜索与单位使用当前语言', () {
+    final en = searchExperiments('Ohm', language: AppLanguage.en);
+    expect(en.any((e) => e.id == 'ohm_law'), isTrue);
+    final es = searchExperiments('Coulomb', language: AppLanguage.es);
+    expect(es.any((e) => e.id == 'coulomb_torsion'), isTrue);
+    expect(localizedUnit('匝', AppLanguage.en), 'turns');
+    expect(localizedUnit('匝', AppLanguage.ja), '回');
+    expect(localizedUnit('V', AppLanguage.en), 'V');
   });
 
   test('系统语言标签映射到受支持语言', () {

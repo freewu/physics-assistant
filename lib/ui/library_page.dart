@@ -32,19 +32,11 @@ class _LibraryPageState extends State<LibraryPage> {
     super.dispose();
   }
 
-  List<ExperimentInfo> get _filtered {
-    var list = experimentsIn(_category);
-    if (_query.trim().isNotEmpty) {
-      final q = _query.trim().toLowerCase();
-      list = list.where((e) {
-        return e.title.toLowerCase().contains(q) ||
-            e.description.toLowerCase().contains(q) ||
-            e.formula.toLowerCase().contains(q) ||
-            e.tags.any((t) => t.toLowerCase().contains(q));
-      }).toList();
-    }
-    return list;
-  }
+  List<ExperimentInfo> get _filtered => searchExperiments(
+    _query,
+    category: _category,
+    language: widget.settings.language,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -152,7 +144,7 @@ class _LibraryPageState extends State<LibraryPage> {
                           color: exp.category.color,
                         ),
                         label: Text(
-                          exp.title,
+                          exp.localizedTitle(widget.settings.language),
                           style: TextStyle(
                             color: AppColors.textPrimary,
                             fontSize: 12,

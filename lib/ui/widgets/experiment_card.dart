@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/experiment.dart';
+import '../../data/experiment_i18n.dart';
 import '../../l10n/app_i18n.dart';
 import '../../state/settings_controller.dart';
 import '../../theme/app_theme.dart';
@@ -22,6 +23,7 @@ class ExperimentCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final cat = experiment.category;
     final fav = settings.isFavorite(experiment.id);
+    final lang = settings.language;
     return Material(
       color: AppColors.surface,
       borderRadius: BorderRadius.circular(16),
@@ -77,7 +79,7 @@ class ExperimentCard extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                experiment.title,
+                experiment.localizedTitle(lang),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -88,7 +90,7 @@ class ExperimentCard extends StatelessWidget {
               ),
               const SizedBox(height: 6),
               Text(
-                experiment.description,
+                experiment.localizedDescription(lang),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -118,7 +120,7 @@ class ExperimentCard extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        experiment.formula,
+                        experiment.localizedFormula(lang),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

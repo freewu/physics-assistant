@@ -52,6 +52,8 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
   late final Map<String, double> _values;
   late final SceneHost _host;
 
+  AppLanguage get _lang => widget.settings.language;
+
   final Map<String, dynamic> _telemetry = <String, dynamic>{};
   bool _playing = true;
   bool _ready = false;
@@ -123,7 +125,8 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
       final text = r.digits <= 0
           ? raw.round().toString()
           : raw.toStringAsFixed(r.digits);
-      return r.unit.isEmpty ? text : '$text ${r.unit}';
+      final unit = localizedUnit(r.unit, _lang);
+      return unit.isEmpty ? text : '$text $unit';
     }
     return raw.toString();
   }
@@ -289,7 +292,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
           ),
           const SizedBox(height: 10),
           Text(
-            _exp.description,
+            _exp.localizedDescription(_lang),
             style: TextStyle(
               color: AppColors.textSecondary,
               fontSize: 13,
@@ -317,7 +320,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
               borderRadius: BorderRadius.circular(10),
             ),
             child: Text(
-              _exp.formula,
+              _exp.localizedFormula(_lang),
               style: TextStyle(
                 color: AppColors.primary,
                 fontSize: 16,
@@ -386,7 +389,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              r.label,
+                              _exp.localizedReadoutLabel(r.key, _lang),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -467,7 +470,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
             children: [
               Expanded(
                 child: Text(
-                  param.label,
+                  _exp.localizedParamLabel(param.key, _lang),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(color: AppColors.textPrimary, fontSize: 12),
@@ -480,7 +483,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: Text(
-                  param.display(value),
+                  _exp.localizedParamDisplay(param, value, _lang),
                   style: TextStyle(
                     color: AppColors.primary,
                     fontSize: 12,
@@ -592,7 +595,7 @@ class _ExperimentDetailPageState extends State<ExperimentDetailPage>
             spacing: 6,
             runSpacing: 6,
             children: [
-              for (final tag in _exp.tags)
+              for (final tag in _exp.localizedTags(_lang))
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 9,
@@ -648,7 +651,7 @@ class _TopBar extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  experiment.title,
+                  experiment.localizedTitle(settings.language),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
