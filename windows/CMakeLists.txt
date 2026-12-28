@@ -10,6 +10,11 @@ set(BINARY_NAME "physics_assistant")
 # versions of CMake.
 cmake_policy(VERSION 3.14...3.25)
 
+# flutter_inappwebview_windows 的 CMake 脚本在 add_custom_command(TARGET ...)
+# 使用了已废弃的 DEPENDS 参数；CMake 3.31+ 会因此打印 CMP0175 开发警告。
+# 显式设为 OLD 以保持插件行为并消除噪音（插件自身会重置策略版本）。
+set(CMAKE_POLICY_DEFAULT_CMP0175 OLD CACHE STRING "flutter_inappwebview_windows 仍使用已废弃的 DEPENDS 参数" FORCE)
+
 # Define build configuration option.
 get_property(IS_MULTICONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
 if(IS_MULTICONFIG)
